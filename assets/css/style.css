@@ -1,0 +1,1667 @@
+/* =========================================
+   CSS 
+========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap");
+
+/* =========================================
+   01. RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: #101722;
+    color: #f4f3ee;
+
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   02. DESIGN TOKENS
+========================================= */
+
+:root {
+    --winter-900: #0b111b;
+    --winter-800: #101722;
+    --winter-700: #192536;
+    --winter-600: #27394d;
+
+    --snow: #f4f3ee;
+    --snow-muted: #b9c5d1;
+
+    --silver: #aab9c9;
+    --champagne: #c8ad80;
+
+    --font-display: "Bebas Neue", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+
+    --page-padding: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+/* =========================================
+   03. PRELOADER
+========================================= */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    z-index: 100;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        circle at 50% 45%,
+        #26374b 0%,
+        #172334 40%,
+        #0b111b 100%
+    );
+
+    color: var(--snow);
+
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+
+    will-change: clip-path;
+}
+
+/* Preloader images */
+
+.preloader-images {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+.preloader-img {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: clamp(150px, 19vw, 270px);
+    height: clamp(190px, 25vw, 340px);
+
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center center;
+
+    overflow: hidden;
+
+    clip-path: polygon(20% 20%, 80% 20%, 80% 80%, 20% 80%);
+
+    will-change: transform, clip-path;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.preloader-img img {
+    filter: saturate(0.75) brightness(0.85);
+}
+
+/* Preloader typography */
+
+.preloader-header {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transform: translate(-50%, -50%);
+
+    white-space: nowrap;
+}
+
+.preloader-label {
+    margin-bottom: 0.8rem;
+
+    font-size: 0.65rem;
+    font-weight: 500;
+
+    letter-spacing: 0.35em;
+
+    color: var(--champagne);
+}
+
+.preloader-header h1 {
+    font-family: var(--font-display);
+
+    font-size: clamp(5rem, 13vw, 15rem);
+    font-weight: 400;
+
+    line-height: 0.8;
+    letter-spacing: -0.025em;
+
+    text-transform: uppercase;
+}
+
+.preloader-counter {
+    position: absolute;
+
+    top: 0;
+    left: calc(100% + 1rem);
+}
+
+.preloader-counter p {
+    font-family: var(--font-display);
+
+    font-size: clamp(1.2rem, 2vw, 2rem);
+
+    color: var(--champagne);
+
+    line-height: 0.85;
+}
+
+/* Preloader footer */
+
+.preloader-footer {
+    position: absolute;
+
+    bottom: var(--page-padding);
+    left: var(--page-padding);
+    right: var(--page-padding);
+
+    display: flex;
+    justify-content: space-between;
+
+    color: rgba(244, 243, 238, 0.5);
+
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+}
+
+/* =========================================
+   04. NAVIGATION
+========================================= */
+
+nav {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 2rem var(--page-padding);
+
+    z-index: 10;
+
+    color: var(--snow);
+}
+
+.nav-logo a {
+    font-family: var(--font-display);
+
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+}
+
+.nav-logo span {
+    color: var(--champagne);
+}
+
+.nav-center {
+    position: absolute;
+
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+
+    color: rgba(244, 243, 238, 0.15);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+nav a {
+    position: relative;
+
+    font-size: 0.7rem;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+
+    color: rgba(244, 243, 238, 0.8);
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -0.4rem;
+
+    width: 100%;
+    height: 1px;
+
+    background: var(--champagne);
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition: transform 0.4s ease;
+}
+
+.nav-links a:hover {
+    color: var(--snow);
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Season indicator */
+
+.nav-season {
+    display: flex;
+    align-items: center;
+
+    gap: 0.6rem;
+
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+
+    color: var(--silver);
+}
+
+.season-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--champagne);
+
+    box-shadow: 0 0 12px rgba(200, 173, 128, 0.7);
+}
+
+/* =========================================
+   05. HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    min-height: 650px;
+
+    overflow: hidden;
+
+    background: var(--winter-900);
+    color: var(--snow);
+}
+
+/* Hero background */
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+}
+
+.hero-background-image {
+    position: absolute;
+    inset: -2%;
+
+    background-image: url("../images/img1.jpg");
+
+    background-size: cover;
+    background-position: center 45%;
+
+    transform: scale(1.05);
+
+    filter: saturate(0.65) brightness(0.65);
+
+    will-change: transform;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 13, 23, 0.75) 0%,
+            rgba(7, 13, 23, 0.35) 50%,
+            rgba(7, 13, 23, 0.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(7, 13, 23, 0.8) 0%,
+            transparent 35%,
+            rgba(7, 13, 23, 0.25) 100%
+        );
+}
+
+/* =========================================
+   06. HERO CONTENT
+========================================= */
+
+.hero-content {
+    position: absolute;
+
+    top: 50%;
+    left: var(--page-padding);
+
+    transform: translateY(-45%);
+
+    width: 100%;
+    max-width: 1200px;
+
+    z-index: 2;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+
+    gap: 2rem;
+
+    margin-bottom: 1.5rem;
+
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+
+    color: var(--silver);
+}
+
+.hero-eyebrow span:first-child {
+    color: var(--champagne);
+}
+
+/* Main title */
+
+.header {
+    position: relative;
+
+    width: max-content;
+    max-width: 100%;
+
+    overflow: hidden;
+}
+
+.header h1 {
+    font-family: var(--font-display);
+
+    font-size: clamp(8rem, 22vw, 25rem);
+    font-weight: 400;
+
+    line-height: 0.76;
+    letter-spacing: -0.025em;
+
+    text-transform: uppercase;
+
+    color: var(--snow);
+}
+
+/* Subtitle */
+
+.hero-subtitle {
+    display: flex;
+    align-items: baseline;
+
+    gap: 0.6rem;
+
+    margin-top: 2rem;
+
+    font-size: clamp(1.3rem, 3vw, 3rem);
+    letter-spacing: -0.04em;
+}
+
+.hero-subtitle p {
+    line-height: 1;
+}
+
+.subtitle-accent {
+    font-family: var(--font-display);
+
+    font-size: 1.35em;
+
+    color: var(--champagne);
+}
+
+/* Description */
+
+.hero-description {
+    max-width: 320px;
+
+    margin-top: 1.5rem;
+}
+
+.hero-description p {
+    font-size: 0.8rem;
+    line-height: 1.8;
+
+    color: rgba(244, 243, 238, 0.65);
+}
+
+/* =========================================
+   07. HERO DECORATION
+========================================= */
+
+.hero-decoration {
+    position: absolute;
+
+    top: 50%;
+    right: var(--page-padding);
+
+    display: flex;
+    align-items: center;
+
+    gap: 1rem;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+}
+
+.decoration-line {
+    display: block;
+
+    width: 55px;
+    height: 1px;
+
+    background: var(--champagne);
+}
+
+.decoration-text {
+    writing-mode: vertical-rl;
+
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+
+    color: rgba(244, 243, 238, 0.6);
+}
+
+/* =========================================
+   08. HERO FOOTER
+========================================= */
+
+.hero-footer {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 2rem var(--page-padding);
+
+    z-index: 3;
+}
+
+.hero-footer-left,
+.hero-footer-right {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    gap: 0.5rem;
+}
+
+.hero-footer-left span,
+.hero-footer-right span,
+.hero-footer-center span {
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+
+    color: rgba(244, 243, 238, 0.65);
+}
+
+.hero-footer-left span:first-child,
+.hero-footer-right span:first-child {
+    color: var(--champagne);
+}
+
+.hero-footer-right {
+    align-items: end;
+}
+
+.hero-footer-center {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 0.8rem;
+}
+
+.scroll-line {
+    position: relative;
+
+    width: 1px;
+    height: 35px;
+
+    background: rgba(244, 243, 238, 0.25);
+
+    overflow: hidden;
+}
+
+.scroll-line::after {
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: var(--champagne);
+
+    animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(200%);
+    }
+}
+
+/* =========================================
+   09. SNOW CONTAINER
+========================================= */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+/* Snow particles will be generated in Part 05 */
+
+/* =========================================
+   10. TEXT ANIMATION PREPARATION
+========================================= */
+
+.char,
+.word,
+.preloader-counter p {
+    will-change: transform;
+}
+
+.preloader-counter p {
+    transform: translateY(100%);
+}
+
+/* =========================================
+   11. RESPONSIVE — TABLET
+========================================= */
+
+/* =========================================
+   12. RESPONSIVE — MOBILE
+========================================= */
+
+/* =========================================
+   13. REDUCED MOTION
+========================================= */
+
+/* =========================================
+   WINTER ARCHIVE
+   PART 03.5 — SNOW CANVAS
+========================================= */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.snow-canvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+/* Subtle glow around the mouse */
+
+.snow-cursor-glow {
+    position: fixed;
+
+    width: 120px;
+    height: 120px;
+
+    left: 0;
+    top: 0;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(205, 224, 255, 0.09) 0%,
+        rgba(205, 224, 255, 0.035) 35%,
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 6;
+
+    opacity: 0;
+
+    will-change: transform, opacity;
+}
+
+/* =========================================
+   WINTER ARCHIVE — PART 05
+   CHRISTMAS ATMOSPHERE
+========================================= */
+
+/* =========================================
+   01. GOLDEN MOUSE LIGHT
+========================================= */
+
+.winter-golden-light {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(207, 174, 119, 0.075) 0%,
+        rgba(207, 174, 119, 0.035) 35%,
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+    z-index: 4;
+
+    opacity: 0;
+
+    will-change: transform, opacity;
+}
+
+/* =========================================
+   02. NORTH STAR
+========================================= */
+
+.winter-star {
+    position: absolute;
+
+    top: 17%;
+    right: 13%;
+
+    width: 90px;
+    height: 90px;
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+    z-index: 1;
+
+    opacity: 0;
+
+    transform: scale(0.5);
+}
+
+.winter-star::before,
+.winter-star::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(222, 199, 158, 0.8),
+        transparent
+    );
+}
+
+.winter-star::after {
+    transform: rotate(90deg);
+}
+
+.winter-star-core {
+    position: relative;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #fff4d9;
+
+    box-shadow:
+        0 0 10px rgba(255, 235, 190, 0.9),
+        0 0 30px rgba(214, 177, 117, 0.7),
+        0 0 65px rgba(214, 177, 117, 0.3);
+}
+
+.winter-star-rays {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid rgba(222, 199, 158, 0.16);
+    border-radius: 50%;
+
+    transform: scale(0.7);
+}
+
+/* =========================================
+   03. AMBIENT PARTICLES
+========================================= */
+
+.winter-atmosphere {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+.winter-orb {
+    position: absolute;
+
+    width: var(--orb-size, 4px);
+    height: var(--orb-size, 4px);
+
+    left: var(--orb-x);
+    top: var(--orb-y);
+
+    border-radius: 50%;
+
+    background: rgba(232, 221, 198, 0.9);
+
+    box-shadow:
+        0 0 8px rgba(221, 195, 151, 0.7),
+        0 0 20px rgba(221, 195, 151, 0.25);
+
+    opacity: 0;
+
+    animation: winterOrbFloat var(--orb-duration, 8s) ease-in-out infinite;
+    animation-delay: var(--orb-delay, 0s);
+}
+
+@keyframes winterOrbFloat {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 15px, 0) scale(0.6);
+    }
+
+    25% {
+        opacity: var(--orb-opacity, 0.45);
+    }
+
+    50% {
+        transform: translate3d(12px, -25px, 0) scale(1);
+    }
+
+    75% {
+        opacity: var(--orb-opacity, 0.45);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-8px, -55px, 0) scale(0.5);
+    }
+}
+
+/* =========================================
+   04. RESPONSIVE
+========================================= */
+
+/* =========================================
+   WINTER ARCHIVE — PART 06
+   2027 WISH MACHINE
+========================================= */
+
+.wish-widget {
+    position: fixed;
+    right: 35px;
+    bottom: 75px;
+    z-index: 20;
+}
+
+/* =========================================
+   01. FLOATING BADGE
+========================================= */
+
+.wish-badge {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 17px 12px 13px;
+
+    color: var(--snow, #f4f3ee);
+    background: rgba(15, 24, 37, 0.88);
+
+    border: 1px solid rgba(200, 173, 128, 0.42);
+    border-radius: 3px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    cursor: pointer;
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.35s ease;
+}
+
+.wish-badge:hover {
+    background: rgba(34, 43, 57, 0.96);
+    border-color: var(--champagne, #c8ad80);
+    transform: translateY(-4px);
+}
+
+.wish-badge-icon {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    color: #e4c99b;
+    font-size: 23px;
+
+    border: 1px solid rgba(200, 173, 128, 0.35);
+    border-radius: 50%;
+
+    animation: wishBadgeRotate 12s linear infinite;
+}
+
+@keyframes wishBadgeRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.wish-badge-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+}
+
+.wish-badge-label {
+    color: #c8ad80;
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.17em;
+}
+
+.wish-badge-title {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.wish-badge-arrow {
+    margin-left: 8px;
+    color: #c8ad80;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.wish-badge:hover .wish-badge-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   02. MODAL
+========================================= */
+
+.wish-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.wish-modal[hidden] {
+    display: none;
+}
+
+.wish-modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(3, 8, 15, 0.82);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.wish-modal-card {
+    position: relative;
+
+    width: min(100%, 490px);
+    max-height: min(88svh, 820px);
+    overflow-y: auto;
+
+    padding: 55px 48px 28px;
+
+    overflow: hidden;
+
+    color: #f4f3ee;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(200, 173, 128, 0.13),
+            transparent 45%
+        ),
+        linear-gradient(145deg, #182536, #0c1420 75%);
+
+    border: 1px solid rgba(200, 173, 128, 0.35);
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.5),
+        inset 0 0 50px rgba(200, 173, 128, 0.025);
+
+    text-align: center;
+}
+
+.wish-modal-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid rgba(200, 173, 128, 0.09);
+
+    pointer-events: none;
+}
+
+.wish-close {
+    position: absolute;
+    top: 18px;
+    right: 21px;
+    z-index: 2;
+
+    width: 35px;
+    height: 35px;
+
+    color: #d6d0c5;
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.wish-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(90deg);
+}
+
+/* =========================================
+   03. DECORATION
+========================================= */
+
+.wish-modal-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-bottom: 24px;
+
+    color: #d5b77f;
+}
+
+.wish-modal-decoration span:nth-child(1),
+.wish-modal-decoration span:nth-child(3) {
+    font-size: 15px;
+}
+
+.wish-modal-decoration span:nth-child(2) {
+    font-size: 32px;
+    text-shadow: 0 0 25px rgba(213, 183, 127, 0.5);
+}
+
+.wish-modal-eyebrow {
+    margin-bottom: 17px;
+
+    color: #c8ad80;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.23em;
+}
+
+.wish-modal-card h2 {
+    margin: 0;
+
+    color: #f4f3ee;
+
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(43px, 8vw, 66px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.025em;
+}
+
+.wish-modal-intro {
+    max-width: 310px;
+
+    margin: 20px auto 27px;
+
+    color: #aeb9c6;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   04. WISH RESULT
+========================================= */
+
+.wish-result {
+    min-height: 120px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(200, 173, 128, 0.2);
+}
+
+.wish-result-number {
+    margin-bottom: 12px;
+
+    color: #c8ad80;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+}
+
+.wish-result-text {
+    max-width: 330px;
+    min-height: 76px;
+
+    margin: 0;
+
+    color: #f4f3ee;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   05. BUTTONS
+========================================= */
+
+.wish-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.wish-generate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 48px;
+
+    color: #171c24;
+    background: #c8ad80;
+
+    border: 1px solid #c8ad80;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.wish-generate:hover {
+    background: #e0c89f;
+    transform: translateY(-2px);
+}
+
+.wish-generate-icon {
+    font-size: 17px;
+}
+
+.wish-dismiss {
+    min-height: 35px;
+
+    color: #aab4c0;
+    background: transparent;
+    border: 0;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+}
+
+.wish-dismiss:hover {
+    color: #e8d2ad;
+}
+
+.wish-attempts {
+    margin: 17px 0 0;
+
+    color: #78889a;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+}
+
+.wish-attempts span {
+    color: #c8ad80;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   06. MODAL FOOTER
+========================================= */
+
+.wish-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 30px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+
+    color: #78889a;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 7px;
+    letter-spacing: 0.12em;
+}
+
+/* =========================================
+   07. RESPONSIVE
+========================================= */
+
+/* =========================================
+   SECRET WISH UNLOCKED
+========================================= */
+
+.wish-modal-card.wish-secret-unlocked {
+    border-color: rgba(225, 190, 126, 0.75);
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(200, 173, 128, 0.13),
+        inset 0 0 60px rgba(200, 173, 128, 0.06);
+}
+
+.wish-modal-card.wish-secret-unlocked .wish-result {
+    border-color: rgba(225, 190, 126, 0.55);
+    background: rgba(200, 173, 128, 0.08);
+}
+
+.wish-modal-card.wish-secret-unlocked .wish-result-number {
+    color: #f0d49e;
+}
+
+.wish-modal-card.wish-secret-unlocked .wish-result-text {
+    color: #f0dcb9;
+}
+
+.wish-generate:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.wish-generate:disabled:hover {
+    transform: none;
+    background: #c8ad80;
+}
+
+/* =========================================
+   14. ACCESSIBILITY & INTERACTION STATES
+========================================= */
+
+:where(a, button):focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 4px;
+}
+
+.wish-modal[aria-hidden="true"] {
+    visibility: hidden;
+}
+
+.wish-modal[aria-hidden="false"] {
+    visibility: visible;
+}
+
+/* =========================================
+   15. RESPONSIVE & REDUCED MOTION
+   All device and motion adaptations live here.
+========================================= */
+
+@media (max-width: 1024px) {
+    .nav-center {
+        display: none;
+    }
+
+    .hero-content {
+        max-width: 90%;
+    }
+
+    .header h1 {
+        font-size: clamp(8rem, 23vw, 18rem);
+    }
+
+    .hero-decoration {
+        right: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .winter-golden-light {
+        display: none;
+    }
+
+    .winter-star {
+        top: 14%;
+        right: 8%;
+
+        width: 55px;
+        height: 55px;
+    }
+}
+
+@media (max-width: 700px) {
+    :root {
+        --page-padding: 1.25rem;
+    }
+
+    nav {
+        padding-top: 1.5rem;
+        flex-wrap: wrap;
+        row-gap: 1.5rem;
+    }
+
+    .nav-logo a {
+        font-size: 1.7rem;
+    }
+
+    .nav-season {
+        font-size: 0.55rem;
+    }
+
+    .nav-links {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: space-between;
+
+        gap: 0.5rem;
+    }
+
+    .nav-links a {
+        font-size: 0.6rem;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero-background-image {
+        background-position: 60% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            0deg,
+            rgba(7, 13, 23, 0.9) 0%,
+            rgba(7, 13, 23, 0.45) 65%,
+            rgba(7, 13, 23, 0.35) 100%
+        );
+    }
+
+    .hero-content {
+        top: 48%;
+        left: var(--page-padding);
+
+        max-width: calc(100% - 2.5rem);
+
+        transform: translateY(-40%);
+    }
+
+    .hero-eyebrow {
+        gap: 1rem;
+
+        font-size: 0.55rem;
+    }
+
+    .header h1 {
+        font-size: clamp(6rem, 25vw, 11rem);
+    }
+
+    .hero-subtitle {
+        margin-top: 1.5rem;
+
+        font-size: clamp(1.4rem, 6vw, 2rem);
+    }
+
+    .hero-description {
+        max-width: 280px;
+
+        margin-top: 1rem;
+    }
+
+    .hero-description p {
+        font-size: 0.72rem;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .hero-footer {
+        padding-bottom: 1.5rem;
+    }
+
+    .hero-footer-left span,
+    .hero-footer-right span {
+        font-size: 0.48rem;
+    }
+
+    .hero-footer-center span {
+        font-size: 0.45rem;
+    }
+
+    .scroll-line {
+        height: 25px;
+    }
+
+    .preloader-header h1 {
+        font-size: 5rem;
+    }
+
+    .preloader-label {
+        font-size: 0.5rem;
+    }
+
+    .preloader-counter {
+        left: calc(100% + 0.5rem);
+    }
+
+    .preloader-footer {
+        font-size: 0.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .wish-widget {
+        right: 50%;
+        bottom: 100px;
+
+        transform: translateX(50%);
+    }
+
+    .wish-badge {
+        gap: 9px;
+        padding: 9px 12px;
+    }
+
+    .wish-badge-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 19px;
+    }
+
+    .wish-badge-label {
+        font-size: 7px;
+    }
+
+    .wish-badge-title {
+        font-size: 11px;
+    }
+
+    .wish-modal-card {
+        padding: 48px 23px 22px;
+    }
+
+    .wish-modal-card h2 {
+        font-size: 48px;
+    }
+
+    .wish-modal-footer {
+        font-size: 6px;
+    }
+}
+
+@media (max-height: 700px) {
+    .wish-modal {
+        place-items: start center;
+        padding-block: 12px;
+    }
+
+    .wish-modal-card {
+        padding-top: 42px;
+        padding-bottom: 20px;
+    }
+
+    .wish-modal-decoration {
+        margin-bottom: 14px;
+    }
+
+    .wish-modal-intro {
+        margin-top: 12px;
+        margin-bottom: 18px;
+    }
+
+    .wish-result {
+        min-height: 100px;
+    }
+
+    .wish-modal-footer {
+        margin-top: 20px;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .snow-cursor-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .snow-canvas,
+    .snow-cursor-glow {
+        display: none;
+    }
+
+    .winter-orb {
+        animation: none;
+        display: none;
+    }
+
+    .winter-star {
+        transition: none;
+    }
+
+    .winter-golden-light {
+        display: none;
+    }
+
+    .wish-badge-icon {
+        animation: none;
+    }
+
+    .wish-badge,
+    .wish-close,
+    .wish-generate,
+    .wish-dismiss {
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-delay: 0ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-background-image,
+    .preloader-img,
+    .winter-star,
+    .winter-orb,
+    .snow-canvas,
+    .snow-cursor-glow,
+    .winter-golden-light {
+        will-change: auto;
+    }
+}

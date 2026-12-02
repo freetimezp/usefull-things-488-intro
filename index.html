@@ -1,64 +1,288 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/vite.svg" type="image/svg+xml" />
-        <link rel="stylesheet" href="./src/assets/css/style.css" />
-        <title>Project</title>
+
+        <meta name="theme-color" content="#101722" />
+
+        <meta
+            name="description"
+            content="Winter Journey — A cinematic Christmas and New Year experience."
+        />
+
+        <title>Winter Journey — Christmas Collection</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="./assets/css/style.css" />
     </head>
 
     <body>
+        <!-- =====================================
+             PRELOADER
+        ====================================== -->
+
         <div class="preloader">
             <div class="preloader-images">
-                <div class="preloader-img"><img src="./src/assets//images/img1.jpg" alt="" /></div>
-                <div class="preloader-img"><img src="./src/assets//images/img2.jpg" alt="" /></div>
-                <div class="preloader-img"><img src="./src/assets//images/img3.jpg" alt="" /></div>
-                <div class="preloader-img"><img src="./src/assets//images/img4.jpg" alt="" /></div>
-                <div class="preloader-img"><img src="./src/assets//images/img5.jpg" alt="" /></div>
-                <div class="preloader-img"><img src="./src/assets//images/img6.jpg" alt="" /></div>
+                <div class="preloader-img">
+                    <img src="./assets/images/img1.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img2.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img3.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img4.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img5.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img6.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img7.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img8.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img9.jpg" alt="" />
+                </div>
+
+                <div class="preloader-img">
+                    <img src="./assets/images/img10.jpg" alt="" />
+                </div>
             </div>
 
             <div class="preloader-header">
-                <h1>Archive</h1>
+                <span class="preloader-label"> THE MAGIC OF WINTER </span>
+
+                <h1>Winter</h1>
 
                 <div class="preloader-counter">
                     <p>000</p>
                 </div>
             </div>
+
+            <div class="preloader-footer">
+                <span>WINTER JOURNEY</span>
+                <span>EST. 2026</span>
+            </div>
         </div>
+
+        <!-- =====================================
+             SNOW ATMOSPHERE
+        ====================================== -->
+
+        <div class="snow-container" aria-hidden="true"></div>
+
+        <!-- =========================================
+     2027 WISH MACHINE
+========================================= -->
+
+        <div class="wish-widget">
+            <button
+                class="wish-badge"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="wish-modal"
+            >
+                <span class="wish-badge-icon">✳</span>
+                <span class="wish-badge-text">
+                    <span class="wish-badge-label"
+                        >A LITTLE NEW YEAR MAGIC</span
+                    >
+                    <span class="wish-badge-title">Your 2027 wish</span>
+                </span>
+                <span class="wish-badge-arrow">↗</span>
+            </button>
+        </div>
+
+        <div
+            class="wish-modal"
+            id="wish-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wish-title"
+            aria-describedby="wish-description"
+            aria-hidden="true"
+            hidden
+        >
+            <div class="wish-modal-backdrop"></div>
+
+            <div class="wish-modal-card">
+                <button
+                    class="wish-close"
+                    type="button"
+                    aria-label="Close wish window"
+                >
+                    &times;
+                </button>
+
+                <div class="wish-modal-decoration">
+                    <span>✳</span>
+                    <span>✧</span>
+                    <span>✳</span>
+                </div>
+
+                <p class="wish-modal-eyebrow">A MESSAGE FROM THE FUTURE</p>
+
+                <h2 id="wish-title">
+                    Dear human,<br />
+                    welcome to 2027.
+                </h2>
+
+                <p class="wish-modal-intro" id="wish-description">
+                    Your future is looking suspiciously interesting. Shall we
+                    see what the universe has prepared for you?
+                </p>
+
+                <div class="wish-result" aria-live="polite" aria-atomic="true">
+                    <span class="wish-result-number">YOUR FORTUNE</span>
+
+                    <p class="wish-result-text">Your 2027 wish is waiting...</p>
+                </div>
+
+                <div class="wish-modal-actions">
+                    <button class="wish-generate" type="button">
+                        <span>Give me a wish</span>
+                        <span class="wish-generate-icon">✧</span>
+                    </button>
+
+                    <button class="wish-dismiss" type="button">
+                        I'll risk it myself
+                    </button>
+                </div>
+
+                <p class="wish-attempts">WISHES GENERATED: <span>00</span></p>
+
+                <div class="wish-modal-footer">
+                    <span>WINTER ARCHIVE</span>
+                    <span>2027 — THE YEAR OF SURPRISES</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================
+             NAVIGATION
+        ====================================== -->
 
         <nav>
             <div class="nav-logo">
-                <a href="#">Logo</a>
+                <a href="#">N<span>.</span>Y</a>
+            </div>
+
+            <div class="nav-center">
+                <span>WINTER JOURNEY</span>
             </div>
 
             <div class="nav-links">
-                <a href="#">Home</a>
-                <a href="#">Gallery</a>
-                <a href="#">Portfolio</a>
-                <a href="#">Showroom</a>
-                <a href="#">Contact</a>
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#stories">Stories</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-season">
+                <span class="season-dot"></span>
+                DEC — JAN
             </div>
         </nav>
 
-        <section class="hero">
-            <div class="header">
-                <h1>Summer</h1>
-            </div>
+        <!-- =====================================
+             HERO
+        ====================================== -->
 
-            <div class="hero-footer">
-                <p>Collection</p>
-                <p>Presentation</p>
-                <p>Stories</p>
-            </div>
-        </section>
+        <main>
+            <section class="hero" id="home">
+                <div class="hero-background">
+                    <div class="hero-background-image"></div>
 
+                    <div class="hero-overlay"></div>
+                </div>
+
+                <!-- Decorative elements -->
+
+                <div class="hero-decoration">
+                    <span class="decoration-line"></span>
+
+                    <span class="decoration-text"> A SEASON OF WONDER </span>
+                </div>
+
+                <!-- Main heading -->
+
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <span>01 / 12 — 01 / 01</span>
+                        <span>THE HOLIDAY EDITION</span>
+                    </div>
+
+                    <div class="header">
+                        <h1>Winter</h1>
+                    </div>
+
+                    <div class="hero-subtitle">
+                        <p>A season of</p>
+                        <p class="subtitle-accent">wonder.</p>
+                    </div>
+
+                    <div class="hero-description">
+                        <p>
+                            Where the world slows down, the lights shine
+                            brighter, and every moment becomes a memory.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom information -->
+
+                <div class="hero-footer">
+                    <div class="hero-footer-left">
+                        <span>COLLECTION</span>
+                        <span>CHRISTMAS / NEW YEAR</span>
+                    </div>
+
+                    <div class="hero-footer-center">
+                        <span>SCROLL TO EXPLORE</span>
+                        <span class="scroll-line"></span>
+                    </div>
+
+                    <div class="hero-footer-right">
+                        <span>50°05' N</span>
+                        <span>WINTER 2026</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- =====================================
+            GSAP
+        ====================================== -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
 
-        <script type="module" src="./src/assets/js/main.js"></script>
+        <script type="module" src="./assets/js/main.js"></script>
     </body>
 </html>
